@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW Cinematic Love Drive</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+overflow:hidden;
+}
+
+/* Sky Road Background */
+
+#scene{
+position:fixed;
+width:100%;
+height:60vh;
+background:linear-gradient(to bottom,#000428,#001f3f);
+}
+
+/* Moving Road */
+
+.road{
+position:absolute;
+bottom:0;
+width:100%;
+height:40%;
+background:
+repeating-linear-gradient(
+to bottom,
+#111,
+#111 40px,
+#222 40px,
+#222 80px
+);
+
+transform:perspective(800px) rotateX(65deg);
+animation:roadMove 2s linear infinite;
+}
+
+@keyframes roadMove{
+from{background-position:0 0;}
+to{background-position:0 100px;}
+}
+
+/* BMW Cockpit Style */
+
+#dashboard{
+position:fixed;
+bottom:0;
+width:100%;
+height:40vh;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(20px);
+text-align:center;
+padding-top:30px;
+border-top:2px solid #444;
+}
+
+/* Start Button */
+
+#startBtn{
+padding:18px 45px;
+font-size:22px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+background:#fff;
+}
+
+/* Headlight Glow */
+
+.headlight{
+position:absolute;
+width:120px;
+height:60px;
+background:rgba(255,255,0,0.7);
+filter:blur(25px);
+bottom:45%;
+left:50%;
+transform:translateX(-50%);
+}
+
+.hidden{display:none;}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="scene">
+
+<div class="road"></div>
+<div class="headlight"></div>
+
+</div>
+
+<div id="dashboard">
+
+<h2 id="questionText">BMW Night Drive 🚗</h2>
+
+<button id="startBtn">Start Engine 🔥</button>
+
+</div>
+
+<audio id="engineSound" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b3c6f.mp3">
+</audio>
+
+<script>
+
+/* Game Data */
+
+let q=0;
+
+const questions=[
+"Our 1st bike ride?",
+"1st trip together?",
+"1st night out?",
+"Weird food moment? shawarma",
+"Food we ate many times?",
+"1st Movie?",
+"Hand interlocked?",
+"Favourite shirt colour?",
+"Friend / Lover / Wife?",
+"2nd wife trap 😏",
+"Send me Rs.50 😜",
+"You are my poru__",
+"Am your Amm__",
+"If today was special?"
+];
+
+const questionText=document.getElementById("questionText");
+const startBtn=document.getElementById("startBtn");
+const sound=document.getElementById("engineSound");
+
+function normalize(t){
+return t.toLowerCase().trim();
+}
+
+/* Start Engine */
+
+startBtn.onclick=()=>{
+
+sound.play().catch(()=>{});
+
+startBtn.innerText="Engine Started 🔥";
+
+setTimeout(()=>{
+nextQuestion();
+},1500);
+
+};
+
+/* Question Flow */
+
+function nextQuestion(){
+
+if(q>=14){
+questionText.innerHTML=
+`Race Completed ❤️<br>
+Happy Birthday da my Purusha 😘`;
+return;
+}
+
+questionText.innerHTML=
+"Question "+(q+1)+" : "+questions[q];
+
+q++;
+
+}
+
+/* Mobile Audio Unlock */
+
+document.body.addEventListener("click",()=>{
+sound.play().catch(()=>{});
+},{once:true});
+
+</script>
+
+</body>
+</html>
